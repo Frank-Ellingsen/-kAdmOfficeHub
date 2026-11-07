@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Office Hub - Det Norske Brenneri AS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+        function calcMktShare() {
+            const vol = parseFloat(document.getElementById('mkt-vol-input').value) || 0;
+            const total = parseFloat(document.getElementById('mkt-total-input').value) || 11389000;
+            const share = (vol / total) * 100;
+            document.getElementById('mkt-share-result').textContent = share.toFixed(2) + ' %';
+        }
+
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
@@ -57,10 +65,6 @@
                     <i class="fa-solid fa-building-columns w-5 text-center text-cyan-400"></i>
                     <span>Altinn 3 & Skattetrekk 1925</span>
                 </button>
-                <button onclick="switchTab('tab-checklist')" id="btn-tab-checklist" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-list-check w-5 text-center text-amber-400"></i>
-                    <span>Sjekkliste & Kalender</span>
-                </button>
                 <button onclick="switchTab('tab-audit')" id="btn-tab-audit" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
                     <i class="fa-solid fa-clipboard-check w-5 text-center text-rose-400"></i>
                     <span>Årsoppgjør & Revisor</span>
@@ -72,6 +76,10 @@
                 <button onclick="switchTab('tab-security')" id="btn-tab-security" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
                     <i class="fa-solid fa-shield-halved w-5 text-center text-emerald-400"></i>
                     <span>Sikkerhet, GDPR & Etisk AI</span>
+                </button>
+                            <button onclick="switchTab('tab-competitors')" id="btn-tab-competitors" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-amber-400"></i>
+                    <span>Markeds- & Konkurrentanalyse</span>
                 </button>
             </nav>
         </div>
@@ -107,248 +115,6 @@
                 </span>
             </div>
         </header>
-
-        
-        <!-- TAB: CHECKLIST & CALENDAR -->
-        <section id="tab-checklist" class="tab-content space-y-8 hidden">
-            <!-- Header Banner -->
-            <div class="bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 rounded-2xl p-6 shadow-2xl">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono mb-3">
-                            <i class="fa-solid fa-calendar-check"></i>
-                            <span>Det Norske Brenneri AS • Rutinebehandling & Årshjul</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white">Månedsoppgjør Sjekkliste & Finansiell Kalender</h3>
-                        <p class="text-sm text-slate-400 mt-1">Interaktiv oppfølging av periodeavslutning, offentlige frister (Altinn/Skatteetaten) og Vinmonopolets sperrefrister</p>
-                    </div>
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 min-w-[220px]">
-                        <div class="flex justify-between items-center text-xs mb-1">
-                            <span class="text-slate-400">Månedsprogresjon:</span>
-                            <span id="checklist-pct" class="font-bold text-amber-400">78%</span>
-                        </div>
-                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
-                            <div id="checklist-bar" class="bg-gradient-to-r from-amber-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 78%;"></div>
-                        </div>
-                        <div class="text-[11px] text-slate-500 mt-1.5 flex justify-between">
-                            <span id="checklist-count">7 av 9 fullført</span>
-                            <span class="text-emerald-400 font-medium">Status: I Rute</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grid: Checklist + Calendar -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Left Column: Interactive Checklist (7 cols) -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                        <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                            <div>
-                                <h4 class="text-lg font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-tasks text-amber-500"></i>
-                                    <span>Månedsoppgjør Rutinesjekkliste</span>
-                                </h4>
-                                <p class="text-xs text-slate-400">Definert i henhold til stilingsutlysning & regnskapsstandarder</p>
-                            </div>
-                            <button onclick="resetChecklist()" class="px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition-colors">
-                                <i class="fa-solid fa-rotate-left mr-1"></i> Nullstill
-                            </button>
-                        </div>
-
-                        <div id="checklist-items" class="space-y-3">
-                            <!-- Task Item 1 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-1" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-1" class="text-sm font-semibold text-white cursor-pointer">1. Bankavstemming (DNB Hovedkonto & Valuta)</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Analytics Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Avstemme alle banktransaksjoner mot hovedbok. 100% match i 3-statement regnskapet.</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 2 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-2" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-2" class="text-sm font-semibold text-white cursor-pointer">2. Skattetrekk Kvoteverifikasjon (Konto 1925)</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Tax & Excise Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Verifisere at innestående på skattetrekkkonto dekker 100% av forskuddstrekk fra A-melding (93 000 kr).</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 3 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-3" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-3" class="text-sm font-semibold text-white cursor-pointer">3. A-Melding Rapportering (Frist: 5. i hver mnd)</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Tax & Excise Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Innsending av lønn- og arbeidsgiveravgift til Skatteetaten via Altinn.</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 4 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-4" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-4" class="text-sm font-semibold text-white cursor-pointer">4. MVA § 8-3 Representasjonskontroll</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Compliance RAG</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Avkorting av inngående MVA på kunderepresentasjon (45 000 kr) iht. Merverdiavgiftsloven § 8-3.</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 5 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-5" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-5" class="text-sm font-semibold text-white cursor-pointer">5. Fatlager vs. Salgslager Avstemming</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Analytics Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Bokføringsforskriften § 8-10-6: Skille eikefat under modning (3,85M) fra fortollede salgsvarer (1,60M).</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 6 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-6" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-6" class="text-sm font-semibold text-white cursor-pointer">6. Alkoholavgift & Angels' Share Protokollering</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Tax & Excise Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Beregne kr 942,50/L ren alkohol ved uttak fra tollager og protokollføre avdamping på fat for avdrag.</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 7 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" checked id="chk-7" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-7" class="text-sm font-semibold text-white cursor-pointer">7. Vinmonopolet Prisfil & DB1/DB2 Avstemming</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Procurement Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Sjekke sperrefrister for prisjustering hos Vinmonopolet og verifisere at dekningsbidraget opprettholdes.</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 8 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" id="chk-8" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-8" class="text-sm font-semibold text-white cursor-pointer">8. Altinn 3 MVA-Melding Innsending (Termin 1 2026)</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Supervisor Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Digital signering via Maskinporten JWT og innsending av MVA-XML til Skatteetaten (697 500 kr).</p>
-                                </div>
-                            </div>
-
-                            <!-- Task Item 9 -->
-                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex items-start space-x-3 transition-all hover:border-amber-500/40">
-                                <input type="checkbox" id="chk-9" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between">
-                                        <label for="chk-9" class="text-sm font-semibold text-white cursor-pointer">9. Revisormappe Spesifikasjonsark (Cedra Norge AS)</label>
-                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">Audit Agent</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1">Eksportere master binder excel (`manedsoppgjor_master_binder.xlsx`) og bilagsspesifikasjoner.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Finansiell Årskalender (5 cols) -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
-                            <h4 class="text-lg font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-days text-emerald-400"></i>
-                                <span>Finansielt Årshjul 2026</span>
-                            </h4>
-                            <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">Grimstad / Skatt / Pol</span>
-                        </div>
-
-                        <!-- Timeline Items -->
-                        <div class="space-y-4 max-h-[520px] overflow-y-auto pr-2">
-                            <!-- Jan -->
-                            <div class="p-3 bg-slate-950 rounded-xl border-l-4 border-amber-500 border-y border-r border-slate-800">
-                                <div class="flex justify-between items-center text-xs font-bold mb-1">
-                                    <span class="text-amber-400">JANUAR 2026</span>
-                                    <span class="text-slate-400">Vinduer: Pol & MVA</span>
-                                </div>
-                                <ul class="text-xs text-slate-300 space-y-1">
-                                    <li>• <strong>1. jan:</strong> Vinmonopolet Prisjustering Vindusstart</li>
-                                    <li>• <strong>5. jan:</strong> A-melding Lønn frist</li>
-                                    <li>• <strong>10. jan:</strong> MVA Termin 6 (2025) innsendingsfrist</li>
-                                </ul>
-                            </div>
-
-                            <!-- Mar -->
-                            <div class="p-3 bg-slate-950 rounded-xl border-l-4 border-blue-500 border-y border-r border-slate-800">
-                                <div class="flex justify-between items-center text-xs font-bold mb-1">
-                                    <span class="text-blue-400">MARS 2026</span>
-                                    <span class="text-slate-400">Pol Sperrefrist</span>
-                                </div>
-                                <ul class="text-xs text-slate-300 space-y-1">
-                                    <li>• <strong>15. mar:</strong> Sperrefrist nye priser Vinmonopolet (Mai-lansering)</li>
-                                    <li>• <strong>31. mar:</strong> Tertialavslutning T1 & lageropptelling</li>
-                                </ul>
-                            </div>
-
-                            <!-- Apr/Mai -->
-                            <div class="p-3 bg-slate-950 rounded-xl border-l-4 border-emerald-500 border-y border-r border-slate-800">
-                                <div class="flex justify-between items-center text-xs font-bold mb-1">
-                                    <span class="text-emerald-400">APRIL / MAI 2026</span>
-                                    <span class="text-slate-400">Skattemelding AS</span>
-                                </div>
-                                <ul class="text-xs text-slate-300 space-y-1">
-                                    <li>• <strong>10. apr:</strong> MVA Termin 1 innsendingsfrist</li>
-                                    <li>• <strong>1. mai:</strong> Vinmonopolet Mai Prisjustering i kraft</li>
-                                    <li>• <strong>31. mai:</strong> Skattemelding & Årsoppgjør aksjeselskap frist</li>
-                                </ul>
-                            </div>
-
-                            <!-- Aug/Sep -->
-                            <div class="p-3 bg-slate-950 rounded-xl border-l-4 border-purple-500 border-y border-r border-slate-800">
-                                <div class="flex justify-between items-center text-xs font-bold mb-1">
-                                    <span class="text-purple-400">SEPTEMBER / OKTOBER 2026</span>
-                                    <span class="text-slate-400">Eplemottak Grimstad 🍏</span>
-                                </div>
-                                <ul class="text-xs text-slate-300 space-y-1">
-                                    <li>• <strong>1. sep:</strong> Vinmonopolet September-lansering</li>
-                                    <li>• <strong>15. sep–31. okt:</strong> Høst-eplemottak i Grimstad (butikk & råvarer)</li>
-                                    <li>• <strong>10. okt:</strong> MVA Termin 4 frist</li>
-                                </ul>
-                            </div>
-
-                            <!-- Nov/Des -->
-                            <div class="p-3 bg-slate-950 rounded-xl border-l-4 border-rose-500 border-y border-r border-slate-800">
-                                <div class="flex justify-between items-center text-xs font-bold mb-1">
-                                    <span class="text-rose-400">NOVEMBER / DESEMBER 2026</span>
-                                    <span class="text-slate-400">Julesalg & Lagerinventur 🍷</span>
-                                </div>
-                                <ul class="text-xs text-slate-300 space-y-1">
-                                    <li>• <strong>1. nov–15. des:</strong> Høysesong Arvesølvet Juleakevitt & Horeca salg</li>
-                                    <li>• <strong>10. des:</strong> MVA Termin 5 frist</li>
-                                    <li>• <strong>31. des:</strong> Årsavslutning & fysisk lagertelling i Grimstad</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- TAB 1: DASHBOARD & PIPELINE -->
         <section id="tab-dashboard" class="tab-content space-y-8">
@@ -757,32 +523,207 @@
             </div>
         </section>
 
+    
+        <!-- TAB: COMPETITOR & MARKET ANALYSIS -->
+        <section id="tab-competitors" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-amber-400"></i>
+                            Norsk Brennevinsmarked & Konkurrent-Benchmarking
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Integrert analyse basert på SSB-tall (2024–2025), Vinmonopolet produktpriser og bransjeoversikt over ~40 norske destillerier.
+                        </p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-mono">
+                        📊 Totalmarked 2025: 11,389M Litre (-4.8%)
+                    </span>
+                </div>
+
+                <!-- KPI Cards for Market Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase">Totalt Norsk Brennevinssalg</div>
+                        <div class="text-2xl font-bold text-white mt-1">11 389 000 L</div>
+                        <p class="text-xs text-rose-400 mt-1"><i class="fa-solid fa-arrow-down mr-1"></i> -4,8 % vs. 2024 (11,964M L)</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase">Norske Håndverksdestillerier</div>
+                        <div class="text-2xl font-bold text-amber-400 mt-1">~40 Produsenter</div>
+                        <p class="text-xs text-slate-400 mt-1">Etabl. Norske Destillerier (mai 2024)</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase">Det Norske Brenneri Volumandel</div>
+                        <div class="text-2xl font-bold text-emerald-400 mt-1">4,39 % (Hypotetisk)</div>
+                        <p class="text-xs text-emerald-400 mt-1">Basert på 500 000 L salgseksempel</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400 uppercase">Rådatamappe Integration</div>
+                        <div class="text-2xl font-bold text-cyan-400 mt-1">/data/raw</div>
+                        <p class="text-xs text-cyan-400 mt-1">17 strukturmålsattede variabler</p>
+                    </div>
+                </div>
+
+                <!-- Calculator & Market Share Formula -->
+                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 mb-8">
+                    <h4 class="text-md font-bold text-amber-400 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i>
+                        Interaktiv Markedsandels- & Volumberegner (SSB Formel)
+                    </h4>
+                    <p class="text-xs text-slate-400 mb-4">
+                        Formel: <span class="font-mono text-slate-200 bg-slate-900 px-2 py-0.5 rounded">Markedsandel (%) = (Solgte Liter / Totalt Norsk Salg 11 389 000 L) * 100</span>
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                        <div>
+                            <label class="text-xs text-slate-300 font-medium block mb-1">Brenneriets Solgte Volum (Vareliter):</label>
+                            <input type="number" id="mkt-vol-input" value="500000" oninput="calcMktShare()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm font-mono focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 font-medium block mb-1">Totalt Norsk Brennevinsmarked (2025):</label>
+                            <input type="number" id="mkt-total-input" value="11389000" readonly class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-slate-400 text-sm font-mono cursor-not-allowed">
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-center">
+                            <div class="text-xs text-slate-400">Beregnet Volumandel:</div>
+                            <div id="mkt-share-result" class="text-2xl font-bold text-emerald-400 font-mono">4.39 %</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor Comparison Table -->
+                <div class="mb-8">
+                    <h4 class="text-md font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-building text-blue-400"></i>
+                        Representativ Oversikt over Norske Brennevinsprodusenter
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-950 text-xs text-slate-400 uppercase font-mono border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Produsent / Destilleri</th>
+                                    <th class="p-3">Sted / Region</th>
+                                    <th class="p-3">Kjerneprodukter</th>
+                                    <th class="p-3">Vinmonopol Eksempelprodukt</th>
+                                    <th class="p-3">Pris / Volum</th>
+                                    <th class="p-3">Pris/Liter</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-xs">
+                                <tr class="bg-amber-500/10 font-medium border-l-4 border-amber-500">
+                                    <td class="p-3 text-white font-bold"><i class="fa-solid fa-star text-amber-400 mr-1.5"></i>Det Norske Brenneri</td>
+                                    <td class="p-3">Grimstad (Agder)</td>
+                                    <td class="p-3">Akevitt (Arvesølvet), Gin (Harahorn), Whisky (Eiktyrne), Likør</td>
+                                    <td class="p-3 text-amber-300">Akevitt fra Gudbrandsdalen / Moskus Fjellakevitt</td>
+                                    <td class="p-3 font-mono">449,90 kr (50 cl)</td>
+                                    <td class="p-3 font-mono text-amber-400">899,80 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">Arcus (Anora)</td>
+                                    <td class="p-3">Nittedal / Gjelleråsen</td>
+                                    <td class="p-3">Akevitt, Vodka (Seksti), rom, annet brennevin</td>
+                                    <td class="p-3">Akevitt Spesial / Brennevin Seksti</td>
+                                    <td class="p-3 font-mono">378,00 kr (70 cl)</td>
+                                    <td class="p-3 font-mono">540,00 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">Atlungstad Håndverksdestilleri</td>
+                                    <td class="p-3">Stange (Innlandet)</td>
+                                    <td class="p-3">Akevitt og historiske brennevinsprodukter</td>
+                                    <td class="p-3">Atlungstad Grom Aquavit 2025</td>
+                                    <td class="p-3 font-mono">549,90 kr (70 cl)</td>
+                                    <td class="p-3 font-mono">785,57 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">K.G. Puntervold (Datterselskap DNB)</td>
+                                    <td class="p-3">Grimstad (Agder)</td>
+                                    <td class="p-3">Akevitt, eplemost, krydret brennevin</td>
+                                    <td class="p-3">Solør Akevitt</td>
+                                    <td class="p-3 font-mono">439,90 kr (50 cl)</td>
+                                    <td class="p-3 font-mono">879,80 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">Aurora Spirit Distillery (Bivrost)</td>
+                                    <td class="p-3">Lyngen (Troms)</td>
+                                    <td class="p-3">Arktisk whisky, gin, akevitt, likør</td>
+                                    <td class="p-3">Bivrost Cask Aquavit / Gin</td>
+                                    <td class="p-3 font-mono">499,90 kr (50 cl)</td>
+                                    <td class="p-3 font-mono">999,80 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">OSS Craft Distillery</td>
+                                    <td class="p-3">Bergen (Vestland)</td>
+                                    <td class="p-3">Bareksten Gin og håndverksbrennevin</td>
+                                    <td class="p-3">Bareksten Botanical Gin</td>
+                                    <td class="p-3 font-mono">469,90 kr (70 cl)</td>
+                                    <td class="p-3 font-mono">671,28 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">ØX Brenneri</td>
+                                    <td class="p-3">Trondheim (Trøndelag)</td>
+                                    <td class="p-3">Akevitt og småskaladestillater</td>
+                                    <td class="p-3">ØX Akevitt 2025</td>
+                                    <td class="p-3 font-mono">589,10 kr (70 cl)</td>
+                                    <td class="p-3 font-mono">841,57 kr/L</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-white font-semibold">Myken Destilleri / Feddie / Kimerud</td>
+                                    <td class="p-3">Myken / Fedje / Lier</td>
+                                    <td class="p-3">Arktisk whisky, kvinneeid gin (Feddie), akevitt</td>
+                                    <td class="p-3">Myken Whisky / Feddie Nine Sisters Gin</td>
+                                    <td class="p-3 font-mono">520,00 kr (50 cl)</td>
+                                    <td class="p-3 font-mono">1040,00 kr/L</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Raw Data Schema Definition /data/raw -->
+                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                    <h4 class="text-md font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i>
+                        Strukturert Datamodell for /data/raw (Markedsdatabase Schema)
+                    </h4>
+                    <p class="text-xs text-slate-400 mb-4">
+                        For å bygge en komplett markedsdatabase i appen benyttes følgende 17 feltstrukturer fra kildematerialet når ny data registreres i <code class="text-amber-400 bg-slate-900 px-1.5 py-0.5 rounded">/data/raw/norske_brennevinsprodusenter.json</code>:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
+                            <span class="text-amber-400 font-bold block mb-1">1. Selskapsdata</span>
+                            • Produsent / Selskapsnavn<br>
+                            • Organisasjonsnummer<br>
+                            • Lokasjon (Kommune/Fylke)<br>
+                            • Eget destilleri / Leieprod.
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
+                            <span class="text-emerald-400 font-bold block mb-1">2. Finans & Drift</span>
+                            • Driftsinntekter (NOK)<br>
+                            • Driftsresultat / EBITDA<br>
+                            • Antall ansatte<br>
+                            • Solgt volum per produkt (L)
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
+                            <span class="text-purple-400 font-bold block mb-1">3. Produkt & Vinmonopol</span>
+                            • Varenummer / Produktnavn<br>
+                            • Kategori (Akevitt, Gin, Whisky)<br>
+                            • ABV% & Flaskevolum<br>
+                            • Pris, literpris & verdiandel
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- JavaScript Tab Switching -->
     <script>
-        
-        function updateChecklist() {
-            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
-            const total = checkboxes.length;
-            let checkedCount = 0;
-            checkboxes.forEach(chk => {
-                if(chk.checked) checkedCount++;
-            });
-            const pct = Math.round((checkedCount / total) * 100);
-            document.getElementById('checklist-pct').innerText = pct + '%';
-            document.getElementById('checklist-bar').style.width = pct + '%';
-            document.getElementById('checklist-count').innerText = checkedCount + ' av ' + total + ' fullført';
-        }
-
-        function resetChecklist() {
-            const checkboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
-            checkboxes.forEach((chk, idx) => {
-                chk.checked = idx < 7;
-            });
-            updateChecklist();
-        }
-
         function switchTab(tabId) {
             // Hide all tab contents
             const contents = document.querySelectorAll('.tab-content');
@@ -825,6 +766,14 @@
                 subtitleEl.textContent = titles[tabId][1] + ' • Det Norske Brenneri AS';
             }
         }
+    
+        function calcMktShare() {
+            const vol = parseFloat(document.getElementById('mkt-vol-input').value) || 0;
+            const total = parseFloat(document.getElementById('mkt-total-input').value) || 11389000;
+            const share = (vol / total) * 100;
+            document.getElementById('mkt-share-result').textContent = share.toFixed(2) + ' %';
+        }
+
     </script>
 </body>
 </html>
