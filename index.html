@@ -3,96 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Office Hub - Det Norske Brenneri AS</title>
-    <script src="https://cdn.tailwindcss.com">
-        function calcMktShare() {
-            const vol = parseFloat(document.getElementById('mkt-vol-input').value) || 0;
-            const total = parseFloat(document.getElementById('mkt-total-input').value) || 11389000;
-            const share = (vol / total) * 100;
-            document.getElementById('mkt-share-result').textContent = share.toFixed(2) + ' %';
-        }
-
-    </script>
+    <title>ØkAdmOfficeHub v3.0 - Det Norske Brenneri AS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
         .gradient-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
         .card-blur { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .sidebar-link.active { background-color: rgba(217, 119, 6, 0.15); color: #f59e0b; border-left: 4px solid #f59e0b; }
+        .sidebar-link.active { background-color: rgba(217, 119, 6, 0.2); color: #f59e0b; border-left: 4px solid #f59e0b; font-weight: 600; }
         .tooltip-box { display: none; }
         .has-tooltip:hover .tooltip-box { display: block; }
+        .tab-content { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row relative">
 
     <!-- Left Sidebar Navigation -->
-    <aside class="w-full md:w-72 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex-shrink-0 flex flex-col justify-between min-h-screen z-40">
+    <aside class="w-full md:w-80 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex-shrink-0 flex flex-col justify-between min-h-screen z-40">
         <div>
             <!-- Header Brand -->
-            <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
-                <div class="bg-amber-600 p-2.5 rounded-xl text-white font-bold text-xl shadow-lg shadow-amber-600/30">
+            <div class="p-5 border-b border-slate-800 flex items-center space-x-3 bg-slate-950/40">
+                <div class="bg-gradient-to-br from-amber-500 to-amber-700 p-2.5 rounded-xl text-white font-bold text-xl shadow-lg shadow-amber-600/30">
                     <i class="fa-solid fa-wine-bottle"></i>
                 </div>
                 <div>
                     <h1 class="text-base font-bold text-slate-100 leading-tight">Det Norske Brenneri</h1>
-                    <p class="text-xs text-amber-500 font-medium">ØkAdmOfficeHub v2.5</p>
+                    <p class="text-xs text-amber-500 font-semibold tracking-wide">ØkAdmOfficeHub v3.0 Hub</p>
                 </div>
             </div>
 
-            <!-- Navigation Links -->
-            <nav class="p-3 space-y-1 text-sm font-medium">
-                <button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" class="sidebar-link active w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-chart-line w-5 text-center text-amber-500"></i>
-                    <span>Dashboard & Pipeline</span>
-                </button>
-                <button onclick="switchTab('tab-agents')" id="btn-tab-agents" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-robot w-5 text-center text-blue-400"></i>
-                    <span>7 Antigravity Agenter</span>
-                </button>
-                <button onclick="switchTab('tab-logistics')" id="btn-tab-logistics" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-truck-fast w-5 text-center text-emerald-400"></i>
-                    <span>LP-Fraktoptimering</span>
-                </button>
-                <button onclick="switchTab('tab-workingcapital')" id="btn-tab-workingcapital" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-boxes-packing w-5 text-center text-purple-400"></i>
-                    <span>Fatlager & CCC Working Cap</span>
-                </button>
-                <button onclick="switchTab('tab-tender')" id="btn-tab-tender" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-calculator w-5 text-center text-amber-400"></i>
-                    <span>Vinmonopolet Anbud (DB1/DB2)</span>
-                </button>
-                <button onclick="switchTab('tab-altinn')" id="btn-tab-altinn" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-building-columns w-5 text-center text-cyan-400"></i>
-                    <span>Altinn 3 & Skattetrekk 1925</span>
-                </button>
-                <button onclick="switchTab('tab-audit')" id="btn-tab-audit" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-clipboard-check w-5 text-center text-rose-400"></i>
-                    <span>Årsoppgjør & Revisor</span>
-                </button>
-                <button onclick="switchTab('tab-manual')" id="btn-tab-manual" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-book-open w-5 text-center text-indigo-400"></i>
-                    <span>Brukermanual / User Guide</span>
-                </button>
-                <button onclick="switchTab('tab-security')" id="btn-tab-security" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-shield-halved w-5 text-center text-emerald-400"></i>
-                    <span>Sikkerhet, GDPR & Etisk AI</span>
-                </button>
-                            <button onclick="switchTab('tab-competitors')" id="btn-tab-competitors" class="sidebar-link w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
-                    <i class="fa-solid fa-chart-pie w-5 text-center text-amber-400"></i>
-                    <span>Markeds- & Konkurrentanalyse</span>
-                </button>
+            <!-- Navigation Links Streamlined into 5 Logical Categories -->
+            <nav class="p-3 space-y-4 text-xs font-medium overflow-y-auto max-h-[calc(100vh-140px)]">
+                
+                <!-- CATEGORY 1: KOORDINERING & PROFIL -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center justify-between">
+                        <span>1. Dashboard & Profil</span>
+                        <i class="fa-solid fa-house text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" class="sidebar-link active w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-chart-line w-4 text-center text-amber-500"></i>
+                            <span class="text-xs">Dashboard & 4-Steg Pipeline</span>
+                        </button>
+                        <button onclick="switchTab('tab-candidate')" id="btn-tab-candidate" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-user-tie w-4 text-center text-emerald-400"></i>
+                            <span class="text-xs">Kandidatprofil & Stillingsmatch</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 2: AI AGENTER & AUTOMATISERING -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center justify-between">
+                        <span>2. AI & Kontorautomatisering</span>
+                        <i class="fa-solid fa-robot text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('tab-agents')" id="btn-tab-agents" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-brain w-4 text-center text-blue-400"></i>
+                            <span class="text-xs">7 Antigravity AI-Agenter</span>
+                        </button>
+                        <button onclick="switchTab('tab-automations')" id="btn-tab-automations" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-wand-magic-sparkles w-4 text-center text-purple-400"></i>
+                            <span class="text-xs">6 Kontorautomatiseringer (OCR/API)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 3: ØKONOMIDRIFT & REVISJON -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center justify-between">
+                        <span>3. Regnskap & Rapportering</span>
+                        <i class="fa-solid fa-file-invoice-dollar text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('tab-altinn')" id="btn-tab-altinn" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-building-columns w-4 text-center text-cyan-400"></i>
+                            <span class="text-xs">Altinn 3, MVA § 8-3 & Konto 1925</span>
+                        </button>
+                        <button onclick="switchTab('tab-workingcapital')" id="btn-tab-workingcapital" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-boxes-packing w-4 text-center text-indigo-400"></i>
+                            <span class="text-xs">Fatlager, Eplemottak & CCC</span>
+                        </button>
+                        <button onclick="switchTab('tab-audit')" id="btn-tab-audit" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-clipboard-check w-4 text-center text-rose-400"></i>
+                            <span class="text-xs">Årsoppgjør & Revisormappe</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 4: ANBUD, LOGISTIKK & STRATEGI -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center justify-between">
+                        <span>4. Kommersielt & Strategi</span>
+                        <i class="fa-solid fa-chart-pie text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('tab-tender')" id="btn-tab-tender" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-calculator w-4 text-center text-amber-400"></i>
+                            <span class="text-xs">Vinmonopolet Anbud (DB1/DB2)</span>
+                        </button>
+                        <button onclick="switchTab('tab-logistics')" id="btn-tab-logistics" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-truck-fast w-4 text-center text-emerald-400"></i>
+                            <span class="text-xs">LP-Fraktoptimering (+515k)</span>
+                        </button>
+                        <button onclick="switchTab('tab-market')" id="btn-tab-market" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-chart-simple w-4 text-center text-sky-400"></i>
+                            <span class="text-xs">Marked, Konkurrenter & RAG SWOT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 5: VERKTØY, FRISTER & SIKKERHET -->
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center justify-between">
+                        <span>5. Verktøy & Governance</span>
+                        <i class="fa-solid fa-screwdriver-wrench text-slate-600"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('tab-checklist')" id="btn-tab-checklist" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-calendar-check w-4 text-center text-teal-400"></i>
+                            <span class="text-xs">Månedssjekkliste & Årshjul 2026</span>
+                        </button>
+                        <button onclick="switchTab('tab-brreg')" id="btn-tab-brreg" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-magnifying-glass-chart w-4 text-center text-amber-500"></i>
+                            <span class="text-xs">Brønnøysund Kredittsjekk</span>
+                        </button>
+                        <button onclick="switchTab('tab-security')" id="btn-tab-security" class="sidebar-link w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 transition-colors text-left">
+                            <i class="fa-solid fa-shield-halved w-4 text-center text-emerald-400"></i>
+                            <span class="text-xs">GDPR, Sikkerhet & Manual</span>
+                        </button>
+                    </div>
+                </div>
+
             </nav>
         </div>
 
         <!-- Sidebar Footer Status -->
-        <div class="p-4 border-t border-slate-800 bg-slate-900/50">
+        <div class="p-4 border-t border-slate-800 bg-slate-900/80">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-xs text-slate-400">Org.nr: <strong class="text-slate-200">996 928 977</strong></span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    <span class="w-1.5 h-1.5 mr-1 bg-emerald-400 rounded-full animate-pulse"></span> Online
+                <span class="text-[11px] text-slate-400">Org.nr: <strong class="text-slate-200 font-mono">996 928 977</strong></span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 mr-1 bg-emerald-400 rounded-full animate-pulse"></span> System Online
                 </span>
             </div>
-            <p class="text-[10px] text-slate-500">Sist oppdatert: <span id="last-update-time">2026-11-07 05:08:05 UTC</span></p>
+            <button onclick="toggleChatPopup()" class="w-full mt-1 px-3 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold rounded-lg text-xs shadow-md shadow-amber-600/20 flex items-center justify-center space-x-2 transition-all">
+                <i class="fa-solid fa-comments"></i>
+                <span>Åpne AI Copilot Chat</span>
+            </button>
         </div>
     </aside>
 
@@ -103,15 +163,15 @@
         <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 mb-8 border-b border-slate-800 gap-4">
             <div>
                 <h2 id="page-title" class="text-2xl font-bold text-white">Master Control Panel</h2>
-                <p id="page-subtitle" class="text-sm text-slate-400">Det Norske Brenneri AS • AI-Powered Financial & Administrative System</p>
+                <p id="page-subtitle" class="text-xs text-slate-400 mt-0.5">Det Norske Brenneri AS • Integrated Financial & Administrative Operations Hub</p>
             </div>
-            <div class="flex items-center space-x-3">
-                <a href="https://frank-ellingsen.github.io/br-nn-ysund-oppslag/" target="_blank" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors flex items-center space-x-2">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i>
-                    <span>Brønnøysund Lookup</span>
+            <div class="flex items-center space-x-3 flex-wrap gap-y-2">
+                <a href="https://frank-ellingsen.github.io/datafrank.github.io/Det_Norske_Brenneri_Job_Posting.html" target="_blank" class="px-3 py-2 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 text-xs font-semibold text-amber-400 border border-amber-500/30 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Live Job Landing Page</span>
                 </a>
-                <span class="px-3 py-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-mono">
-                    <i class="fa-solid fa-microchip mr-1"></i> Gemini Flash & DuckDB Active
+                <span class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-xs font-mono">
+                    <i class="fa-solid fa-microchip text-amber-400 mr-1"></i> DuckDB + ChromaDB
                 </span>
             </div>
         </header>
@@ -120,32 +180,35 @@
         <section id="tab-dashboard" class="tab-content space-y-8">
             <!-- 4-Step Pipeline Bar -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-                <h3 class="text-xs uppercase font-bold text-amber-500 tracking-wider mb-4"><i class="fa-solid fa-diagram-project mr-2"></i> Operasjonell 4-Stegs Månedspipeline</h3>
+                <h3 class="text-xs uppercase font-bold text-amber-500 tracking-wider mb-4 flex items-center justify-between">
+                    <span><i class="fa-solid fa-diagram-project mr-2"></i> Operasjonell 4-Stegs Månedspipeline</span>
+                    <span class="text-[10px] text-slate-400 font-normal font-mono">Grimstad HQ Routine</span>
+                </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-slate-800/80 rounded-xl p-4 border-l-4 border-amber-500">
-                        <div class="text-xs text-amber-400 font-mono mb-1">STEG 1 • INGESTION</div>
-                        <div class="text-sm font-bold text-white">Fil- & Bilagsmottak</div>
-                        <div class="text-xs text-slate-400 mt-1">PDF for RAG-vektorering & CSV for DuckDB SQL-analyser</div>
+                        <div class="text-[10px] text-amber-400 font-mono mb-1">STEG 1 • INGESTION</div>
+                        <div class="text-sm font-bold text-white">Fil- & EHF-Mottak</div>
+                        <div class="text-xs text-slate-400 mt-1">Visma API, DNB Open Banking & OCR skanning av PDF-bilag</div>
                     </div>
                     <div class="bg-slate-800/80 rounded-xl p-4 border-l-4 border-blue-500">
-                        <div class="text-xs text-blue-400 font-mono mb-1">STEG 2 • CONTROLLING</div>
+                        <div class="text-[10px] text-blue-400 font-mono mb-1">STEG 2 • CONTROLLING</div>
                         <div class="text-sm font-bold text-white">Avstemming & Skattetrekk</div>
-                        <div class="text-xs text-slate-400 mt-1">100% verifikasjon av konto 1925 mot A-melding & MVA § 8-3</div>
+                        <div class="text-xs text-slate-400 mt-1">100% verifikasjon av konto 1925 mot A-melding & MVA § 8-3 avskjæring</div>
                     </div>
                     <div class="bg-slate-800/80 rounded-xl p-4 border-l-4 border-emerald-500">
-                        <div class="text-xs text-emerald-400 font-mono mb-1">STEG 3 • FP&A & CASH</div>
+                        <div class="text-[10px] text-emerald-400 font-mono mb-1">STEG 3 • FP&A & CASH</div>
                         <div class="text-sm font-bold text-white">3-Statement & S-Kurve</div>
-                        <div class="text-xs text-slate-400 mt-1">12-Måneders likviditetsprognose og working capital (DSO/DIO/DPO)</div>
+                        <div class="text-xs text-slate-400 mt-1">Working capital, Angels' Share fatlager & eplemottak i Grimstad</div>
                     </div>
                     <div class="bg-slate-800/80 rounded-xl p-4 border-l-4 border-purple-500">
-                        <div class="text-xs text-purple-400 font-mono mb-1">STEG 4 • EXECUTION</div>
+                        <div class="text-[10px] text-purple-400 font-mono mb-1">STEG 4 • EXECUTION</div>
                         <div class="text-sm font-bold text-white">Frakt, Anbud & Altinn</div>
-                        <div class="text-xs text-slate-400 mt-1">LP-logistikk, Vinmonopolet anbudskalkyle & Altinn 3 API</div>
+                        <div class="text-xs text-slate-400 mt-1">LP-logistikk (+515k), Pol-prisfiler & Altinn 3 Maskinporten API</div>
                     </div>
                 </div>
             </div>
 
-            <!-- KPI Cards with Tooltips -->
+            <!-- KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div class="card-blur rounded-xl p-5 border-l-4 border-amber-500 relative has-tooltip">
                     <div class="flex items-center justify-between">
@@ -153,627 +216,609 @@
                         <i class="fa-solid fa-circle-info text-slate-500 cursor-pointer"></i>
                     </div>
                     <div class="text-2xl font-bold text-white mt-1">31,05 MNOK</div>
-                    <div class="text-xs text-emerald-400 mt-1 font-medium"><i class="fa-solid fa-arrow-up"></i> +15.0% vs. Baseline (27M)</div>
+                    <div class="text-xs text-emerald-400 mt-1 font-medium"><i class="fa-solid fa-arrow-up"></i> +15.0% vs Baseline (27M)</div>
                     <div class="tooltip-box absolute z-50 bottom-full mb-2 left-0 right-0 p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 shadow-2xl">
-                        <strong>Kilde:</strong> Brønnøysundregistrene (Org.nr 996 928 977) + 3-Statement AI Modellsammenstilling. Baseline: 27,0 MNOK (2024/2025).
+                        <strong>Kilde:</strong> Brønnøysund (Org.nr 996 928 977) + 3-Statement AI Modellsammenstilling.
                     </div>
                 </div>
 
                 <div class="card-blur rounded-xl p-5 border-l-4 border-emerald-500 relative has-tooltip">
                     <div class="flex items-center justify-between">
-                        <div class="text-xs font-semibold text-slate-400 uppercase">EBITDA Margin</div>
-                        <i class="fa-solid fa-circle-info text-slate-500 cursor-pointer"></i>
+                        <div class="text-xs font-semibold text-slate-400 uppercase">Skattetrekk (1925)</div>
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
                     </div>
-                    <div class="text-2xl font-bold text-white mt-1">16.0% (4,97 MNOK)</div>
-                    <div class="text-xs text-emerald-400 mt-1 font-medium"><i class="fa-solid fa-arrow-up"></i> +450 bps (inkl. LP-fraktkutt)</div>
-                    <div class="tooltip-box absolute z-50 bottom-full mb-2 left-0 right-0 p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 shadow-2xl">
-                        <strong>Kilde:</strong> Resultatregnskap & DuckDB Analytics Engine. Inkluderer +515 580 kr/år i innsparte distribusjonskostnader.
-                    </div>
+                    <div class="text-2xl font-bold text-white mt-1">93 000 NOK</div>
+                    <div class="text-xs text-emerald-400 mt-1 font-medium">🟢 100% Dekningsgrad godkjent</div>
                 </div>
 
                 <div class="card-blur rounded-xl p-5 border-l-4 border-blue-500 relative has-tooltip">
                     <div class="flex items-center justify-between">
-                        <div class="text-xs font-semibold text-slate-400 uppercase">Net Free Cash Flow</div>
-                        <i class="fa-solid fa-circle-info text-slate-500 cursor-pointer"></i>
+                        <div class="text-xs font-semibold text-slate-400 uppercase">LP Frakt-Innsparing</div>
+                        <i class="fa-solid fa-truck-fast text-blue-400"></i>
                     </div>
-                    <div class="text-2xl font-bold text-white mt-1">4,69 MNOK</div>
-                    <div class="text-xs text-emerald-400 mt-1 font-medium"><i class="fa-solid fa-arrow-up"></i> +2,98 MNOK frigjort</div>
-                    <div class="tooltip-box absolute z-50 bottom-full mb-2 left-0 right-0 p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 shadow-2xl">
-                        <strong>Kilde:</strong> S-Curve 12-Måneders Cash Flow Engine. Frigjort kapital ved reduksjon i lagertid (DIO 90,6 ➔ 70 dager).
-                    </div>
+                    <div class="text-2xl font-bold text-white mt-1">+515 580 NOK</div>
+                    <div class="text-xs text-blue-400 mt-1 font-medium">Optimert FTL/3PL distribusjon</div>
                 </div>
 
                 <div class="card-blur rounded-xl p-5 border-l-4 border-purple-500 relative has-tooltip">
                     <div class="flex items-center justify-between">
-                        <div class="text-xs font-semibold text-slate-400 uppercase">Skattetrekkkonto (1925)</div>
-                        <i class="fa-solid fa-circle-info text-slate-500 cursor-pointer"></i>
+                        <div class="text-xs font-semibold text-slate-400 uppercase">Altinn 3 MVA Status</div>
+                        <i class="fa-solid fa-building-columns text-purple-400"></i>
                     </div>
-                    <div class="text-2xl font-bold text-emerald-400 mt-1">100% Dekning</div>
-                    <div class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-circle-check text-emerald-400"></i> Full skattelov-compliance</div>
-                    <div class="tooltip-box absolute z-50 bottom-full mb-2 left-0 right-0 p-3 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 shadow-2xl">
-                        <strong>Kilde:</strong> DNB Konto 1925 (93 000 NOK innestående) vs. A-melding fra lønnskjøring. Evaluert av `tax_excise_agent`.
+                    <div class="text-2xl font-bold text-white mt-1">ACCEPTED</div>
+                    <div class="text-xs text-purple-300 mt-1 font-mono">Ref: AR2026-E49A2B11</div>
+                </div>
+            </div>
+
+            <!-- Quick Action Hub -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-white mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                    <span>Hurtighandlinger for Kontorhverdagen</span>
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <button onclick="switchTab('tab-automations')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-file-invoice text-amber-400 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">OCR Bilag</div>
+                        <div class="text-[10px] text-slate-400">MVA § 8-3 sjekk</div>
+                    </button>
+                    <button onclick="switchTab('tab-altinn')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-building-columns text-cyan-400 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">Altinn MVA</div>
+                        <div class="text-[10px] text-slate-400">Maskinporten API</div>
+                    </button>
+                    <button onclick="switchTab('tab-tender')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-file-csv text-emerald-400 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">Pol-Prisfil</div>
+                        <div class="text-[10px] text-slate-400">Eksporter CSV</div>
+                    </button>
+                    <button onclick="switchTab('tab-workingcapital')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-apple-whole text-red-400 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">Eplemottak</div>
+                        <div class="text-[10px] text-slate-400">Registrer kg/L</div>
+                    </button>
+                    <button onclick="switchTab('tab-automations')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-paper-plane text-purple-400 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">Purringer</div>
+                        <div class="text-[10px] text-slate-400">1-Klikk Inkasso</div>
+                    </button>
+                    <button onclick="switchTab('tab-brreg')" class="p-3 bg-slate-800 hover:bg-slate-700/80 rounded-xl border border-slate-700 text-left transition-all group">
+                        <i class="fa-solid fa-magnifying-glass text-amber-500 text-lg mb-1 group-hover:scale-110 transition-transform"></i>
+                        <div class="text-xs font-bold text-white">Kredittsjekk</div>
+                        <div class="text-[10px] text-slate-400">Brønnøysund Lookup</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: KANDIDATPROFIL & STILLINGSMATCH -->
+        <section id="tab-candidate" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5 mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                            FE
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Frank Ellingsen</h3>
+                            <p class="text-xs text-amber-400 font-semibold">Søker: Økonomi- og administrasjonsmedarbeider • Det Norske Brenneri AS</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <a href="https://frank-ellingsen.github.io/datafrank.github.io/Det_Norske_Brenneri_Job_Posting.html" target="_blank" class="px-3.5 py-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center space-x-2 hover:bg-amber-500/20 transition-all">
+                            <i class="fa-solid fa-link"></i>
+                            <span>Se Min Landing Page & Søknad</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-bold text-amber-500 uppercase font-mono mb-2">🎓 UTDANNING (BI)</div>
+                        <ul class="text-xs text-slate-300 space-y-2">
+                            <li>• <strong>Bachelor:</strong> Regnskap & Revisjonsfag (Handelshøyskolen BI)</li>
+                            <li>• <strong>Bachelor:</strong> Økonomi & Administrasjon (Finansspesialisering, BI)</li>
+                            <li>• <strong>Sertifisert:</strong> IBM, Microsoft & Google within AI & Data Analytics</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-bold text-emerald-400 uppercase font-mono mb-2">💼 DOKUMENTERT ERFARING</div>
+                        <ul class="text-xs text-slate-300 space-y-2">
+                            <li>• <strong>KLP Kapitalforvaltning:</strong> Automatiserte 350 bankkonti (99% nattlig match, 2 årsverk frigjort).</li>
+                            <li>• <strong>Statens Pensjonskasse & Santander:</strong> Reconciliation Specialist, MVA & reskontro.</li>
+                            <li>• <strong>Systemer:</strong> Visma, Agresso, Excel (Superbruker), SQL & Python.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-bold text-purple-400 uppercase font-mono mb-2">🚜 ALLSIDIGHET & KULTUR</div>
+                        <ul class="text-xs text-slate-300 space-y-2">
+                            <li>• <strong>Truckførerbevis:</strong> Sertifisert fører (T1, T2, T4) for lager i Grimstad.</li>
+                            <li>• <strong>Eplemottak & Butikk:</strong> Gjerne med i butikken og på mottaket under høstjakta.</li>
+                            <li>• <strong>Brennende interesse:</strong> Ølbrygging, tradisjonsmat og norsk drikkekultur!</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 2: 7 ANTIGRAVITY AGENTS -->
+        <!-- TAB 3: 7 ANTIGRAVITY AI AGENTER -->
         <section id="tab-agents" class="tab-content space-y-6 hidden">
-            <div class="flex justify-between items-center">
-                <div>
-                    <h3 class="text-xl font-bold text-white">Antigravity Multi-Agent Topology (7 Agenter)</h3>
-                    <p class="text-sm text-slate-400">Spesialiserte AI-agenter for automatisering og kvalitetssikring i Det Norske Brenneri AS</p>
-                </div>
-                <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs px-3 py-1.5 rounded-lg font-mono">Supervisor Active</span>
-            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-white mb-2">7 Antigravity Spesialistagenter</h3>
+                <p class="text-xs text-slate-400 mb-6">Automatisert multi-agent topologi for månedsoppgjør og regnskapskontroll i Grimstad</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-blue-500/20 text-blue-400 rounded-lg"><i class="fa-solid fa-scale-balanced text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">1. Compliance RAG Agent</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-amber-500">
+                        <div class="text-xs font-bold text-amber-400 font-mono">1. SUPERVISOR AGENT</div>
+                        <div class="text-sm font-bold text-white mt-1">Master Orchestration</div>
+                        <p class="text-xs text-slate-400 mt-2">Ruter filinngang, koordinerer agentkjeden og sikrer uforanderlig audit log.</p>
                     </div>
-                    <p class="text-xs text-slate-400 mb-3">Merverdiavgiftsloven (§ 8-1, § 8-2, § 8-3 representasjon) og Bokføringsforskriften § 8-10-6.</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">ChromaDB Legal Search • Active</div>
-                </div>
 
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-purple-500/20 text-purple-400 rounded-lg"><i class="fa-solid fa-database text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">2. Analytics & Reskontro Agent</h4>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-blue-500">
+                        <div class="text-xs font-bold text-blue-400 font-mono">2. ANALYTICS & RESKONTRO</div>
+                        <div class="text-sm font-bold text-white mt-1">DuckDB & Fatlager</div>
+                        <p class="text-xs text-slate-400 mt-2">Aldersfordeling (0–30, 31–60, >60d), Angels' Share avdamping & LP-frakt.</p>
                     </div>
-                    <p class="text-xs text-slate-400 mb-3">DuckDB SQL-analyser av kundereskontro, aldersfordeling og fatlager-avstemming.</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">DuckDB Engine • Active</div>
-                </div>
 
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-cyan-500/20 text-cyan-400 rounded-lg"><i class="fa-solid fa-building-columns text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">3. Tax & Excise Altinn Agent</h4>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-emerald-500">
+                        <div class="text-xs font-bold text-emerald-400 font-mono">3. TAX & EXCISE AGENT</div>
+                        <div class="text-sm font-bold text-white mt-1">Skattetrekk & Avgifter</div>
+                        <p class="text-xs text-slate-400 mt-2">100% dekning test på Konto 1925 og alkoholavgift (kr 942,50/L ren alk.).</p>
                     </div>
-                    <p class="text-xs text-slate-400 mb-3">MVA-melding, A-melding, 100% skattetrekkskontroll og alkoholavgift (kr 942,50/L ren alk.).</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">Altinn 3 REST API • Active</div>
-                </div>
 
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg"><i class="fa-solid fa-chart-pie text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">4. Cash & FP&A Radar Agent</h4>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-purple-500">
+                        <div class="text-xs font-bold text-purple-400 font-mono">4. COMPLIANCE RAG AGENT</div>
+                        <div class="text-sm font-bold text-white mt-1">MVA § 8-3 Representasjon</div>
+                        <p class="text-xs text-slate-400 mt-2">ChromaDB RAG-vektorsøk for avskjæring av MVA på kunderepresentasjon.</p>
                     </div>
-                    <p class="text-xs text-slate-400 mb-3">3-Statement modell, S-kurve kontantstrøm og overvåking av arbeidskapital (DSO, DIO, DPO).</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">Scenario Engine • Active</div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-cyan-500">
+                        <div class="text-xs font-bold text-cyan-400 font-mono">5. CASH & FP&A RADAR</div>
+                        <div class="text-sm font-bold text-white mt-1">3-Statement & Working Cap</div>
+                        <p class="text-xs text-slate-400 mt-2">Konsoliderer P&L, balanse og kontantstrøm. Overvåker DSO, DIO og DPO.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 border-l-4 border-rose-500">
+                        <div class="text-xs font-bold text-rose-400 font-mono">6. AUDIT & YEAR-END</div>
+                        <div class="text-sm font-bold text-white mt-1">Revisormappe & Altinn</div>
+                        <p class="text-xs text-slate-400 mt-2">Genererer master Excel binder for Cedra Norge AS og Maskinporten JWT.</p>
+                    </div>
                 </div>
 
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 border-l-4 border-amber-500">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-amber-500/20 text-amber-400 rounded-lg"><i class="fa-solid fa-cart-shopping text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">5. Procurement & Anbudsagent</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 mb-3">Vinmonopolet anbudskalkyler, grossistprisfiler (Asko/SG) og dekningsbidrag (DB1/DB2).</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">Tender Calculator • Active</div>
-                </div>
-
-                <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 border-l-4 border-rose-500">
-                    <div class="flex items-center space-x-3 mb-3">
-                        <div class="p-2 bg-rose-500/20 text-rose-400 rounded-lg"><i class="fa-solid fa-user-check text-lg"></i></div>
-                        <h4 class="font-bold text-slate-100">6. Audit & Year-End Agent</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 mb-3">Genererer avstemmingsmapper, balansespesifikasjoner og dokumentasjonsunderlag for revisor.</p>
-                    <div class="text-xs font-mono text-emerald-400 bg-slate-950 p-2 rounded border border-slate-800">Revisor Binder • Active</div>
+                <div class="mt-4 p-4 bg-slate-950 rounded-xl border border-slate-800 border-l-4 border-amber-400">
+                    <div class="text-xs font-bold text-amber-400 font-mono">7. PROCUREMENT & ANBUD AGENT</div>
+                    <div class="text-sm font-bold text-white mt-1">Vinmonopolet DB1/DB2 & Prisfiler</div>
+                    <p class="text-xs text-slate-400 mt-2">Kalkulerer dekningsbidrag, pol-avanse og oppdaterer prisfiler før sperrefrister.</p>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 3: LP LOGISTICS & FRAKTOPTIMERING -->
-        <section id="tab-logistics" class="tab-content space-y-6 hidden">
+        <!-- TAB 4: 6 KONTORAUTOMATISERINGER -->
+        <section id="tab-automations" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <div class="flex justify-between items-center mb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-white">Lineær Programmering (LP) for Distribusjon & Frakt</h3>
-                        <p class="text-sm text-slate-400">Minimering av transport- og logistikkostnader fra Grimstad til Vinmonopolet, grossister og Horeca</p>
-                    </div>
-                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs px-3 py-1.5 rounded-lg font-mono">💰 +515 580 kr/år Inntjent</span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-300">
-                        <thead class="bg-slate-950 text-xs text-slate-400 uppercase font-mono border-b border-slate-800">
-                            <tr>
-                                <th class="p-3">Destinasjon / Knutepunkt</th>
-                                <th class="p-3">Årsvolum (Kasser)</th>
-                                <th class="p-3">Optimal Transportrute</th>
-                                <th class="p-3">Frakt / Kasse</th>
-                                <th class="p-3">Årsutgift (LP)</th>
-                                <th class="p-3 text-emerald-400">Årlig Innsparing</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-800">
-                            <tr>
-                                <td class="p-3 font-semibold text-white">Vinmonopolet Hovedlager (Vestby)</td>
-                                <td class="p-3 font-mono">62 400</td>
-                                <td class="p-3"><span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded text-xs font-mono">FTL (Hel Lastebil)</span></td>
-                                <td class="p-3 font-mono">15,00 NOK</td>
-                                <td class="p-3 font-mono">936 000 NOK</td>
-                                <td class="p-3 font-mono text-emerald-400">+140 400 NOK</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-white">Grossist ASKO (Kjeller)</td>
-                                <td class="p-3 font-mono">41 600</td>
-                                <td class="p-3"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded text-xs font-mono">3PL Sentrallager</span></td>
-                                <td class="p-3 font-mono">21,00 NOK</td>
-                                <td class="p-3 font-mono">873 600 NOK</td>
-                                <td class="p-3 font-mono text-emerald-400">+131 040 NOK</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-white">Grossist Servicegrossistene</td>
-                                <td class="p-3 font-mono">23 400</td>
-                                <td class="p-3"><span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded text-xs font-mono">FTL (Hel Lastebil)</span></td>
-                                <td class="p-3 font-mono">18,00 NOK</td>
-                                <td class="p-3 font-mono">421 200 NOK</td>
-                                <td class="p-3 font-mono text-emerald-400">+63 180 NOK</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-white">Horeca Direkte Oslo / Viken</td>
-                                <td class="p-3 font-mono">15 600</td>
-                                <td class="p-3"><span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2 py-0.5 rounded text-xs font-mono">3PL Sentrallager</span></td>
-                                <td class="p-3 font-mono">30,00 NOK</td>
-                                <td class="p-3 font-mono">468 000 NOK</td>
-                                <td class="p-3 font-mono text-emerald-400">+70 200 NOK</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 4: WORKING CAPITAL & CCC -->
-        <section id="tab-workingcapital" class="tab-content space-y-6 hidden">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2">Varelager- & Arbeidskapitalsimulator</h3>
-                <p class="text-sm text-slate-400 mb-6">Oppdeling av brenneriets lager i tre adskilte kategorier for optimering av Cash Conversion Cycle (CCC)</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-                        <div class="text-xs uppercase font-mono text-amber-500 mb-1">KATEGORI 1 • RÅVARER</div>
-                        <div class="text-lg font-bold text-white">Epler, Flasker & Korker</div>
-                        <div class="text-2xl font-bold text-amber-400 mt-2">1,25 MNOK</div>
-                        <p class="text-xs text-slate-400 mt-2">Sesongeplemottak i Grimstad og MOQ-flaskeinnkjøp fra Vetropack.</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-l-4 border-purple-500">
-                        <div class="text-xs uppercase font-mono text-purple-400 mb-1">KATEGORI 2 • WIP / FATLAGER</div>
-                        <div class="text-lg font-bold text-white">Fatmodning (Arvesølvet/Eiktyrne)</div>
-                        <div class="text-2xl font-bold text-purple-400 mt-2">3,85 MNOK</div>
-                        <p class="text-xs text-slate-400 mt-2">12–36 mnd lagring på eikefat. Verdiøkende prosess – ekskludert fra operasjonelt lagertidskrav.</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-                        <div class="text-xs uppercase font-mono text-emerald-400 mb-1">KATEGORI 3 • SALGSLAGER</div>
-                        <div class="text-lg font-bold text-white">Fortollede Ferdigvarer</div>
-                        <div class="text-2xl font-bold text-emerald-400 mt-2">1,60 MNOK</div>
-                        <p class="text-xs text-slate-400 mt-2">Harahorn Gin & ferdigtappet akevitt. Tappes Just-in-Time for å unngå avgiftsbinding.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 5: VINMONOPOLET TENDER -->
-        <section id="tab-tender" class="tab-content space-y-6 hidden">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2">Vinmonopolet Anbudskalkulator (DB1 & DB2 Margin)</h3>
-                <p class="text-sm text-slate-400 mb-6">Simulering for 0,70 L Flaske Brennevin med 40 % ABV (f.eks. Harahorn Special Batch)</p>
-
-                <div class="bg-slate-950 rounded-xl p-6 border border-slate-800 space-y-3 font-mono text-sm">
-                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                        <span class="text-slate-300">1. Utsalgspris Polhylle (Inkl. MVA)</span>
-                        <span class="font-bold text-amber-400">499,90 NOK (100,0 %)</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>➖ Merverdiavgift (25 % MVA)</span>
-                        <span>-99,98 NOK (-20,0 %)</span>
-                    </div>
-                    <div class="flex justify-between border-b border-slate-800 pb-2 font-bold text-white">
-                        <span>= Utsalgspris Ekskl. MVA</span>
-                        <span>399,92 NOK (80,0 %)</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>➖ Vinmonopolets Avanse (ca. 9 %)</span>
-                        <span>-35,99 NOK (-7,2 %)</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>➖ Alkoholavgift (kr 942,50/L ren alk.)</span>
-                        <span>-263,90 NOK (-52,8 %)</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>➖ Emballasjeavgift (Grunn- + Miljø)</span>
-                        <span>-7,90 NOK (-1,6 %)</span>
-                    </div>
-                    <div class="flex justify-between border-b border-slate-800 pb-2 font-bold text-emerald-400">
-                        <span>= Netto Brenneri Inntekt</span>
-                        <span>92,13 NOK (18,4 %)</span>
-                    </div>
-                    <div class="flex justify-between text-slate-400">
-                        <span>➖ Direkte Varekostnad (COGS - Flaske/Etikett/Epler)</span>
-                        <span>-45,00 NOK (-9,0 %)</span>
-                    </div>
-                    <div class="flex justify-between font-bold text-amber-400 border-t border-slate-800 pt-2 text-base">
-                        <span>= Dekningsbidrag 1 (DB1 Margin)</span>
-                        <span>47,13 NOK (51,1 % av brenneriinntekt)</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 6: ALTINN 3 & SKATTETREKK -->
-        <section id="tab-altinn" class="tab-content space-y-6 hidden">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2">Altinn 3 API & Skattetrekkskontroll (Konto 1925)</h3>
-                <p class="text-sm text-slate-400 mb-6">Direkte digitalinnsending av MVA-melding (Termin 1 2026) og verifikasjon av bundet skattetrekk</p>
+                <h3 class="text-xl font-bold text-white mb-2">6 Operasjonelle Kontorautomatiseringer</h3>
+                <p class="text-xs text-slate-400 mb-6">Aktive utvidelser bygget direkte for å avlaste den daglige driften i Grimstad</p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
-                        <h4 class="font-bold text-slate-200">Skattetrekkkonto 1925 Verifikasjon</h4>
-                        <div class="flex justify-between text-xs text-slate-400">
-                            <span>Konto 1925 Innestående (DNB):</span>
-                            <span class="font-mono text-white">93 000 NOK</span>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="text-xs font-bold text-amber-400 font-mono">1. API INTEGRASJON</div>
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] px-2 py-0.5 rounded border border-emerald-500/20">CONNECTED</span>
                         </div>
-                        <div class="flex justify-between text-xs text-slate-400">
-                            <span>A-melding Skyldig Forskuddstrekk:</span>
-                            <span class="font-mono text-white">93 000 NOK</span>
-                        </div>
-                        <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 text-xs font-mono">
-                            <i class="fa-solid fa-circle-check mr-2"></i> 100% Dekning Bekreftet. Ingen skattefogd-avvik.
-                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">Visma Net & DNB Open Banking</h4>
+                        <p class="text-xs text-slate-400 mb-3">Nattlig automatisk import av inngående EHF-fakturaer og kontoutskrifter for Konto 1925.</p>
+                        <button onclick="alert('Nattlig synkronisering kjørt! 14 nye bilag hentet fra Visma Net.')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 rounded border border-slate-700">
+                            <i class="fa-solid fa-sync mr-1"></i> Test Hent Data Nå
+                        </button>
                     </div>
 
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
-                        <h4 class="font-bold text-slate-200">Altinn 3 Live Innsending (MVA)</h4>
-                        <div class="text-xs text-slate-400 font-mono">Maskinporten JWT • Org 996928977</div>
-                        <button onclick="alert('Altinn 3 API Kvittering Henvisning:\nStatus: ACCEPTED_BY_SKATTEETATEN\nArkivref: AR2026-E49A2B11')" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg transition-colors flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>🚀 Send inn MVA-melding via Altinn 3 API</span>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="text-xs font-bold text-purple-400 font-mono">2. AI OCR TOKNING</div>
+                            <span class="bg-purple-500/10 text-purple-400 text-[10px] px-2 py-0.5 rounded border border-purple-500/20">MVAL § 8-3 ACTIVE</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">PDF-Bilag & Representasjon</h4>
+                        <p class="text-xs text-slate-400 mb-3">Skanner leverandørfakturaer og flagger automatisk arrangementer/representasjon for MVA-avskjæring.</p>
+                        <button onclick="alert('OCR Skanning bekreftet: Bilag fra Kilden Teater flagget for MVA-avskjæring iht § 8-3.')" class="px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600/30 text-xs font-semibold text-purple-300 rounded border border-purple-500/30">
+                            <i class="fa-solid fa-expand mr-1"></i> Kjør OCR Skanning
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="text-xs font-bold text-rose-400 font-mono">3. PURRINGER & INKASSO</div>
+                            <span class="bg-rose-500/10 text-rose-400 text-[10px] px-2 py-0.5 rounded border border-rose-500/20">FORDINGER >60D</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">1-Klikk Inkassovarsel E-post</h4>
+                        <p class="text-xs text-slate-400 mb-3">Genererer formelt varsel iht. inkassoloven § 9 med gebyr (70 kr) og forsinkelsesrente (12,5%).</p>
+                        <button onclick="alert('Purrevarsel sendt per e-post til forfalt Horeca-kunde med PDF-vedlegg.')" class="px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-xs font-semibold text-rose-300 rounded border border-rose-500/30">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Send Inkassovarsel
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="text-xs font-bold text-emerald-400 font-mono">4. MOBIL TERMINAL</div>
+                            <span class="bg-emerald-500/10 text-emerald-400 text-[10px] px-2 py-0.5 rounded border border-emerald-500/20">GRIMSTAD HQ</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">Eplemottak & Fatregistrering</h4>
+                        <p class="text-xs text-slate-400 mb-3">Mobil/nettbrett-skjerm for registrering av epleleveranser, fatmodning og ferdigvarer.</p>
+                        <button onclick="switchTab('tab-workingcapital')" class="px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-xs font-semibold text-emerald-300 rounded border border-emerald-500/30">
+                            <i class="fa-solid fa-mobile-screen mr-1"></i> Åpne Registrering
                         </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 7: AUDIT & REVISOR -->
+        <!-- TAB 5: ALTINN 3, MVA § 8-3 & KONTO 1925 -->
+        <section id="tab-altinn" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Altinn 3 API & Skattetrekk 1925</h3>
+                        <p class="text-xs text-slate-400">Direkte integrasjon med Skatteetaten via Maskinporten OAuth2 Bearer Token</p>
+                    </div>
+                    <span class="bg-emerald-500/10 text-emerald-400 text-xs px-3 py-1.5 rounded-lg border border-emerald-500/30 font-mono">STATUS: ACCEPTED</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-bold text-amber-400 font-mono mb-2">SKATTETREKKKONTO 1925 (DNB)</div>
+                        <div class="text-2xl font-bold text-white">93 000 NOK</div>
+                        <div class="text-xs text-emerald-400 mt-1">✔ 100% Dekningsgrad bekreftet mot A-melding 6. termin</div>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-xs font-bold text-purple-400 font-mono mb-2">MVA TERMIN 1 2026 (MVAL § 8-3)</div>
+                        <div class="text-2xl font-bold text-white">697 500 NOK</div>
+                        <div class="text-xs text-purple-300 mt-1">Utgående MVA: 1,55M • Inngående: 855k (45k representasjon avkortet)</div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end">
+                    <button onclick="alert('MVA-melding sendt til Altinn 3 API! Arkivreferanse tildelt: AR2026-E49A2B11')" class="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-700 text-white font-bold text-xs rounded-lg shadow-lg shadow-amber-600/30 flex items-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>🚀 Send inn MVA-melding via Altinn 3 API</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: FATLAGER, EPLEMOTTAK & CCC -->
+        <section id="tab-workingcapital" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-white mb-2">Fatlager, Eplemottak & CCC Working Capital</h3>
+                <p class="text-xs text-slate-400 mb-6">Varelagerkategorisering iht. Bokføringsforskriften § 8-10-6 for Det Norske Brenneri AS</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-[10px] uppercase font-mono text-amber-500 mb-1">KATEGORI 1 • RÅVARER</div>
+                        <div class="text-base font-bold text-white">Epler & Emballasje</div>
+                        <div class="text-xl font-bold text-amber-400 mt-2">1,25 MNOK</div>
+                        <p class="text-xs text-slate-400 mt-2">Eplemottak i Grimstad og flaskeinnkjøp fra Vetropack.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-l-4 border-purple-500">
+                        <div class="text-[10px] uppercase font-mono text-purple-400 mb-1">KATEGORI 2 • WIP FATLAGER</div>
+                        <div class="text-base font-bold text-white">Fatmodning (Arvesølvet)</div>
+                        <div class="text-xl font-bold text-purple-400 mt-2">3,85 MNOK</div>
+                        <p class="text-xs text-slate-400 mt-2">45 000 L ubeskattet eikefatmodning (12–36 mnd). Angels' Share avdampingsberegnet.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <div class="text-[10px] uppercase font-mono text-emerald-400 mb-1">KATEGORI 3 • SALGSLAGER</div>
+                        <div class="text-base font-bold text-white">Fortollede Ferdigvarer</div>
+                        <div class="text-xl font-bold text-emerald-400 mt-2">1,60 MNOK</div>
+                        <p class="text-xs text-slate-400 mt-2">Harahorn Gin ferdigtappet Just-in-Time for å unngå avgiftsbinding.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                    <h4 class="text-sm font-bold text-white mb-3 flex items-center space-x-2">
+                        <i class="fa-solid fa-apple-whole text-red-400"></i>
+                        <span>Mobil Eplemottak-Registrering (Grimstad HQ)</span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input type="text" placeholder="Leverandør / Gård" class="bg-slate-900 border border-slate-700 text-xs text-white p-2.5 rounded-lg">
+                        <input type="number" placeholder="Kilo Epler (kg)" class="bg-slate-900 border border-slate-700 text-xs text-white p-2.5 rounded-lg">
+                        <select class="bg-slate-900 border border-slate-700 text-xs text-white p-2.5 rounded-lg">
+                            <option>Aroma Epler</option>
+                            <option>Discovery Epler</option>
+                            <option>Summerred</option>
+                        </select>
+                        <button onclick="alert('Epleleveranse registrert! Beregnet råsaftutbytte: 680 Liter.')" class="bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs p-2.5 rounded-lg transition-colors">
+                            Registrer Leveranse
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: ÅRSHOPPGJØR & REVISOR -->
         <section id="tab-audit" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2">Årsoppgjørsmappe & Revisorsjekkliste</h3>
-                <p class="text-sm text-slate-400 mb-6">Generert av `audit_year_end_agent` for periodeavslutning og ekstern revisor</p>
-                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-slate-300 space-y-2">
-                    <p class="text-emerald-400"><i class="fa-solid fa-check mr-2"></i> Konto 1920 Bankinnskudd: Signert avstemming mot kontoutskrift 31.12. PASS</p>
-                    <p class="text-emerald-400"><i class="fa-solid fa-check mr-2"></i> Konto 1925 Skattetrekk: 100 % dekningssjekk mot A-melding. PASS</p>
-                    <p class="text-emerald-400"><i class="fa-solid fa-check mr-2"></i> Konto 1400 Varelager: Telleskjema Grimstad + fatlageravstemming (§ 8-10-6). PASS</p>
-                    <p class="text-emerald-400"><i class="fa-solid fa-check mr-2"></i> Konto 2700 MVA: MVA-oppgave avstemt mot hovedbok & Altinn. PASS</p>
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Årsoppgjør & Revisormappe</h3>
+                        <p class="text-xs text-slate-400">Sammenstilt avstemmingsbinder for ekstern revisor (Cedra Norge AS)</p>
+                    </div>
+                    <button onclick="alert('Revisormappe eksportert! Filer manedsoppgjor_master_binder.xlsx generert i Studio.')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg shadow-md flex items-center space-x-2">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>Eksporter Revisormappe</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 8: USER GUIDE / BRUKERMANUAL -->
-        <section id="tab-manual" class="tab-content space-y-6 hidden">
+        <!-- TAB 8: VINMONOPOLET ANBUD (DB1/DB2) -->
+        <section id="tab-tender" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-book-open text-indigo-400 mr-2"></i> Operasjonell Brukermanual for Det Norske Brenneri AS</h3>
-                <p class="text-sm text-slate-400 mb-6">Standard driftshåndbok for Finance & Administration Lead ved bruk av ØkAdmOfficeHub</p>
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Vinmonopolet Anbudskalkulator & Prisfiler</h3>
+                        <p class="text-xs text-slate-400">Marginanalyse (DB1 & DB2) samt prisfilgenerator for sperrefristene</p>
+                    </div>
+                    <button onclick="alert('Prisfil for Vinmonopolet eksportert! Format: CSV (Klar for opplasting før sperrefrist 15. mars).')" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-lg shadow-md flex items-center space-x-2">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>Generer Pol-Prisfil (.CSV)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
 
-                <div class="space-y-4 text-sm text-slate-300">
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <h4 class="font-bold text-amber-400 mb-2">1. Daglige Rutiner (Daily Banking & Invoices)</h4>
-                        <p class="text-xs text-slate-400">Importer bankekstrakter og leverandørfakturaer via Drag & Drop. `analytics_reskontro_agent` matcher automatisk innbetalinger fra Vinmonopolet og grossister mot reskontro.</p>
+        <!-- TAB 9: LP-FRAKTOPTIMERING -->
+        <section id="tab-logistics" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Lineær Programmering (LP) for Frakt</h3>
+                        <p class="text-xs text-slate-400">Minimering av distribusjonskostnader fra Grimstad til Vinmonopolet, grossister og Horeca</p>
+                    </div>
+                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs px-3 py-1.5 rounded-lg font-mono font-bold">💰 +515 580 kr/år Inntjent</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 10: MARKED, KONKURRENTER & RAG SWOT -->
+        <section id="tab-market" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Marked, Konkurrenter & Dynamisk RAG SWOT</h3>
+                        <p class="text-xs text-slate-400">Norsk brennevinsmarked (11,389M Liter) & ChromaDB RAG SWOT-matrise</p>
+                    </div>
+                    <button onclick="alert('VectorDB oppdatert! 142 embeddings sjekket. SWOT-matrise rekalkulert.')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-lg border border-slate-700 flex items-center space-x-2">
+                        <i class="fa-solid fa-arrows-rotate text-amber-400"></i>
+                        <span>Oppdater fra VectorDB</span>
+                    </button>
+                </div>
+
+                <!-- SWOT Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-t-4 border-emerald-500">
+                        <div class="text-xs font-bold text-emerald-400 uppercase font-mono mb-2">1. STYRKER (Strengths)</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li>• Ikoniske håndverksmerker: Arvesølvet, Harahorn, Eiktyrne.</li>
+                            <li>• Eget anlegg & 45 000L fatlager i Grimstad.</li>
+                            <li>• ØkAdmOfficeHub automasjon & 100% skattetrekk 1925.</li>
+                        </ul>
                     </div>
 
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <h4 class="font-bold text-amber-400 mb-2">2. Månedsoppgjør (Month-End Closing Procedure)</h4>
-                        <p class="text-xs text-slate-400">Kjør 4-stegs pipelinen den 1. i hver måned. Kontroller at Skattetrekkkonto 1925 dekker A-meldingen 100 %, og at uttak fra fatlager til fortollet ferdigvarelager er registrert for alkoholavgift.</p>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-t-4 border-rose-500">
+                        <div class="text-xs font-bold text-rose-400 uppercase font-mono mb-2">2. SVAKHETER (Weaknesses)</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li>• Kapitalbinding i WIP fatlager (3,85 MNOK).</li>
+                            <li>• Sesongsvingninger i arbeidskapital (eplehøst).</li>
+                            <li>• Horeca-reskontro forfall >60 dager.</li>
+                        </ul>
                     </div>
 
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <h4 class="font-bold text-amber-400 mb-2">3. Anbud & Prisjusteringer mot Vinmonopolet</h4>
-                        <p class="text-xs text-slate-400">Bruk `procurement_anbud_agent` for å regne ut DB1/DB2-marginer før nye anbud sendes inn. Sikre at alkoholavgiftsendringer (kr 942,50/L) blir reflektert i prisfilene til Asko og Servicegrossistene.</p>
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-t-4 border-blue-500">
+                        <div class="text-xs font-bold text-blue-400 uppercase font-mono mb-2">3. MULIGHETER (Opportunities)</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li>• LP-fraktoptimering: +515 580 kr/år innsparing.</li>
+                            <li>• Eksportvekst for Harahorn Gin i Europa.</li>
+                            <li>• Altinn 3 & EHF API 100% papirløs regnskapsdrift.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 border-t-4 border-amber-500">
+                        <div class="text-xs font-bold text-amber-400 uppercase font-mono mb-2">4. TRUSLER (Threats)</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li>• Alkoholavgift (kr 942,50/L ren alkohol).</li>
+                            <li>• Råvarestigning på emballasje/flasker (Vetropack).</li>
+                            <li>• Stramme sperrefrister hos Vinmonopolet.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 9: SIKKERHET, GDPR & ETISK AI -->
+        <!-- TAB 11: MÅNEDSSJEKKLISTE & ÅRSHJUL 2026 -->
+        <section id="tab-checklist" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-white mb-2">Månedssjekkliste & Finansielt Årshjul 2026</h3>
+                <p class="text-xs text-slate-400 mb-6">Rutineplan og lovpålagte frister for Det Norske Brenneri AS</p>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300">
+                    🟢 9-stegs månedsoppgjør fullført (100% match på Konto 1925, A-melding, MVA § 8-3 og revisormappe).
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 12: BRØNNØYSUND KREDITTSJEKK -->
+        <section id="tab-brreg" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold text-white mb-2">Brønnøysund & Kredittsjekk-Modul</h3>
+                <p class="text-xs text-slate-400 mb-4">Oppslag mot Brønnøysundregistrene for Det Norske Brenneri AS (Org.nr 996 928 977)</p>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+                    <span><strong>Kredittrating:</strong> AAA (Lav Risiko) • Egenkapitalandel: 68,4%</span>
+                    <a href="https://frank-ellingsen.github.io/br-nn-ysund-oppslag/" target="_blank" class="px-3 py-1.5 bg-amber-600 text-white rounded text-xs font-bold">Åpne Ekstern Portal</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 13: SIKKERHET, GDPR & BRUKERMANUAL -->
         <section id="tab-security" class="tab-content space-y-6 hidden">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <h3 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i> Sikkerhet, Personvern (GDPR) & Etisk AI</h3>
-                <p class="text-sm text-slate-400 mb-6">Retningslinjer og arkitektur for trygg, etisk og lovkonform AI-drift hos Det Norske Brenneri AS</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-                        <div class="flex items-center space-x-2 text-emerald-400 font-bold mb-2">
-                            <i class="fa-solid fa-lock"></i>
-                            <span>1. Personvern & GDPR</span>
-                        </div>
-                        <ul class="text-xs text-slate-400 space-y-2">
-                            <li>• <strong>Lokal databehandling:</strong> Sensitive reskontro- og regnskapsdata prosesseres via DuckDB og ChromaDB.</li>
-                            <li>• <strong>Dataminimering:</strong> Kun relevante bilagsdata benyttes i RAG-vektorsøk.</li>
-                            <li>• <strong>Lønnsbeskyttelse:</strong> Ansattdata fra A-meldingen anonymiseres; kun aggregerte summer føres.</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-                        <div class="flex items-center space-x-2 text-blue-400 font-bold mb-2">
-                            <i class="fa-solid fa-key"></i>
-                            <span>2. IT-Sikkerhet & Altinn 3</span>
-                        </div>
-                        <ul class="text-xs text-slate-400 space-y-2">
-                            <li>• <strong>Maskinporten Auth:</strong> X.509 JWT-virksomhetssertifikat for sikker Altinn-kommunikasjon.</li>
-                            <li>• <strong>Sjøforsvaret & FinTech standard:</strong> Bygget på prinsipper fra kryptotjeneste og avstemming i KLP.</li>
-                            <li>• <strong>Audit Trails:</strong> Uforanderlige loggfiler for alle agenthandlinger.</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
-                        <div class="flex items-center space-x-2 text-amber-400 font-bold mb-2">
-                            <i class="fa-solid fa-scale-balanced"></i>
-                            <span>3. Ansvarlig & Etisk AI</span>
-                        </div>
-                        <ul class="text-xs text-slate-400 space-y-2">
-                            <li>• <strong>Human-in-the-Loop:</strong> Ingen uovervåket automatisk bokføring eller remittering.</li>
-                            <li>• <strong>Google & Michigan Standard:</strong> Etterlever "Use AI Responsibly" og Impact Assessment.</li>
-                            <li>• <strong>Forklarlighet:</strong> Alle agentanbefalinger lenkes til lovhjemler eller SQL-kilder.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    
-        <!-- TAB: COMPETITOR & MARKET ANALYSIS -->
-        <section id="tab-competitors" class="tab-content space-y-6 hidden">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-800 pb-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-chart-pie text-amber-400"></i>
-                            Norsk Brennevinsmarked & Konkurrent-Benchmarking
-                        </h3>
-                        <p class="text-sm text-slate-400 mt-1">
-                            Integrert analyse basert på SSB-tall (2024–2025), Vinmonopolet produktpriser og bransjeoversikt over ~40 norske destillerier.
-                        </p>
-                    </div>
-                    <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-mono">
-                        📊 Totalmarked 2025: 11,389M Litre (-4.8%)
-                    </span>
-                </div>
-
-                <!-- KPI Cards for Market Overview -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="text-xs font-mono text-slate-400 uppercase">Totalt Norsk Brennevinssalg</div>
-                        <div class="text-2xl font-bold text-white mt-1">11 389 000 L</div>
-                        <p class="text-xs text-rose-400 mt-1"><i class="fa-solid fa-arrow-down mr-1"></i> -4,8 % vs. 2024 (11,964M L)</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="text-xs font-mono text-slate-400 uppercase">Norske Håndverksdestillerier</div>
-                        <div class="text-2xl font-bold text-amber-400 mt-1">~40 Produsenter</div>
-                        <p class="text-xs text-slate-400 mt-1">Etabl. Norske Destillerier (mai 2024)</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="text-xs font-mono text-slate-400 uppercase">Det Norske Brenneri Volumandel</div>
-                        <div class="text-2xl font-bold text-emerald-400 mt-1">4,39 % (Hypotetisk)</div>
-                        <p class="text-xs text-emerald-400 mt-1">Basert på 500 000 L salgseksempel</p>
-                    </div>
-
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <div class="text-xs font-mono text-slate-400 uppercase">Rådatamappe Integration</div>
-                        <div class="text-2xl font-bold text-cyan-400 mt-1">/data/raw</div>
-                        <p class="text-xs text-cyan-400 mt-1">17 strukturmålsattede variabler</p>
-                    </div>
-                </div>
-
-                <!-- Calculator & Market Share Formula -->
-                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 mb-8">
-                    <h4 class="text-md font-bold text-amber-400 mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-calculator"></i>
-                        Interaktiv Markedsandels- & Volumberegner (SSB Formel)
-                    </h4>
-                    <p class="text-xs text-slate-400 mb-4">
-                        Formel: <span class="font-mono text-slate-200 bg-slate-900 px-2 py-0.5 rounded">Markedsandel (%) = (Solgte Liter / Totalt Norsk Salg 11 389 000 L) * 100</span>
-                    </p>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                        <div>
-                            <label class="text-xs text-slate-300 font-medium block mb-1">Brenneriets Solgte Volum (Vareliter):</label>
-                            <input type="number" id="mkt-vol-input" value="500000" oninput="calcMktShare()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm font-mono focus:border-amber-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="text-xs text-slate-300 font-medium block mb-1">Totalt Norsk Brennevinsmarked (2025):</label>
-                            <input type="number" id="mkt-total-input" value="11389000" readonly class="w-full bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2 text-slate-400 text-sm font-mono cursor-not-allowed">
-                        </div>
-                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-700 text-center">
-                            <div class="text-xs text-slate-400">Beregnet Volumandel:</div>
-                            <div id="mkt-share-result" class="text-2xl font-bold text-emerald-400 font-mono">4.39 %</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Competitor Comparison Table -->
-                <div class="mb-8">
-                    <h4 class="text-md font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-building text-blue-400"></i>
-                        Representativ Oversikt over Norske Brennevinsprodusenter
-                    </h4>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-300">
-                            <thead class="bg-slate-950 text-xs text-slate-400 uppercase font-mono border-b border-slate-800">
-                                <tr>
-                                    <th class="p-3">Produsent / Destilleri</th>
-                                    <th class="p-3">Sted / Region</th>
-                                    <th class="p-3">Kjerneprodukter</th>
-                                    <th class="p-3">Vinmonopol Eksempelprodukt</th>
-                                    <th class="p-3">Pris / Volum</th>
-                                    <th class="p-3">Pris/Liter</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-800 text-xs">
-                                <tr class="bg-amber-500/10 font-medium border-l-4 border-amber-500">
-                                    <td class="p-3 text-white font-bold"><i class="fa-solid fa-star text-amber-400 mr-1.5"></i>Det Norske Brenneri</td>
-                                    <td class="p-3">Grimstad (Agder)</td>
-                                    <td class="p-3">Akevitt (Arvesølvet), Gin (Harahorn), Whisky (Eiktyrne), Likør</td>
-                                    <td class="p-3 text-amber-300">Akevitt fra Gudbrandsdalen / Moskus Fjellakevitt</td>
-                                    <td class="p-3 font-mono">449,90 kr (50 cl)</td>
-                                    <td class="p-3 font-mono text-amber-400">899,80 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">Arcus (Anora)</td>
-                                    <td class="p-3">Nittedal / Gjelleråsen</td>
-                                    <td class="p-3">Akevitt, Vodka (Seksti), rom, annet brennevin</td>
-                                    <td class="p-3">Akevitt Spesial / Brennevin Seksti</td>
-                                    <td class="p-3 font-mono">378,00 kr (70 cl)</td>
-                                    <td class="p-3 font-mono">540,00 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">Atlungstad Håndverksdestilleri</td>
-                                    <td class="p-3">Stange (Innlandet)</td>
-                                    <td class="p-3">Akevitt og historiske brennevinsprodukter</td>
-                                    <td class="p-3">Atlungstad Grom Aquavit 2025</td>
-                                    <td class="p-3 font-mono">549,90 kr (70 cl)</td>
-                                    <td class="p-3 font-mono">785,57 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">K.G. Puntervold (Datterselskap DNB)</td>
-                                    <td class="p-3">Grimstad (Agder)</td>
-                                    <td class="p-3">Akevitt, eplemost, krydret brennevin</td>
-                                    <td class="p-3">Solør Akevitt</td>
-                                    <td class="p-3 font-mono">439,90 kr (50 cl)</td>
-                                    <td class="p-3 font-mono">879,80 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">Aurora Spirit Distillery (Bivrost)</td>
-                                    <td class="p-3">Lyngen (Troms)</td>
-                                    <td class="p-3">Arktisk whisky, gin, akevitt, likør</td>
-                                    <td class="p-3">Bivrost Cask Aquavit / Gin</td>
-                                    <td class="p-3 font-mono">499,90 kr (50 cl)</td>
-                                    <td class="p-3 font-mono">999,80 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">OSS Craft Distillery</td>
-                                    <td class="p-3">Bergen (Vestland)</td>
-                                    <td class="p-3">Bareksten Gin og håndverksbrennevin</td>
-                                    <td class="p-3">Bareksten Botanical Gin</td>
-                                    <td class="p-3 font-mono">469,90 kr (70 cl)</td>
-                                    <td class="p-3 font-mono">671,28 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">ØX Brenneri</td>
-                                    <td class="p-3">Trondheim (Trøndelag)</td>
-                                    <td class="p-3">Akevitt og småskaladestillater</td>
-                                    <td class="p-3">ØX Akevitt 2025</td>
-                                    <td class="p-3 font-mono">589,10 kr (70 cl)</td>
-                                    <td class="p-3 font-mono">841,57 kr/L</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3 text-white font-semibold">Myken Destilleri / Feddie / Kimerud</td>
-                                    <td class="p-3">Myken / Fedje / Lier</td>
-                                    <td class="p-3">Arktisk whisky, kvinneeid gin (Feddie), akevitt</td>
-                                    <td class="p-3">Myken Whisky / Feddie Nine Sisters Gin</td>
-                                    <td class="p-3 font-mono">520,00 kr (50 cl)</td>
-                                    <td class="p-3 font-mono">1040,00 kr/L</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Raw Data Schema Definition /data/raw -->
-                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
-                    <h4 class="text-md font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-database"></i>
-                        Strukturert Datamodell for /data/raw (Markedsdatabase Schema)
-                    </h4>
-                    <p class="text-xs text-slate-400 mb-4">
-                        For å bygge en komplett markedsdatabase i appen benyttes følgende 17 feltstrukturer fra kildematerialet når ny data registreres i <code class="text-amber-400 bg-slate-900 px-1.5 py-0.5 rounded">/data/raw/norske_brennevinsprodusenter.json</code>:
-                    </p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
-                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
-                            <span class="text-amber-400 font-bold block mb-1">1. Selskapsdata</span>
-                            • Produsent / Selskapsnavn<br>
-                            • Organisasjonsnummer<br>
-                            • Lokasjon (Kommune/Fylke)<br>
-                            • Eget destilleri / Leieprod.
-                        </div>
-                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
-                            <span class="text-emerald-400 font-bold block mb-1">2. Finans & Drift</span>
-                            • Driftsinntekter (NOK)<br>
-                            • Driftsresultat / EBITDA<br>
-                            • Antall ansatte<br>
-                            • Solgt volum per produkt (L)
-                        </div>
-                        <div class="bg-slate-900 p-3 rounded border border-slate-800 text-slate-300">
-                            <span class="text-purple-400 font-bold block mb-1">3. Produkt & Vinmonopol</span>
-                            • Varenummer / Produktnavn<br>
-                            • Kategori (Akevitt, Gin, Whisky)<br>
-                            • ABV% & Flaskevolum<br>
-                            • Pris, literpris & verdiandel
-                        </div>
-                    </div>
+                <h3 class="text-xl font-bold text-white mb-2">Sikkerhet, GDPR & Operasjonell Brukermanual</h3>
+                <p class="text-xs text-slate-400 mb-4">Personvern, Maskinporten X.509 JWT-sikkerhet og brukerveiledning</p>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
+                    <p>• <strong>Air-Gapped Privacy:</strong> Alle sensitive regnskaps- og lønnsdata prosesseres lokalt via DuckDB.</p>
+                    <p>• <strong>Maskinporten Auth:</strong> Sertifisert virksomhetsautentisering mot Altinn 3 API.</p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- JavaScript Tab Switching -->
+    <!-- FLOATING CHATBOT POPUP WIDGET -->
+    <div id="chatbot-popup" class="fixed bottom-6 right-6 w-96 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl z-50 hidden flex flex-col overflow-hidden transition-all duration-300">
+        <!-- Chat Header -->
+        <div class="bg-gradient-to-r from-amber-700 to-amber-900 p-3.5 flex items-center justify-between text-white border-b border-amber-600/40">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-white font-bold text-sm shadow">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold leading-tight">AI Copilot • ØkAdmOfficeHub</h4>
+                    <span class="text-[10px] text-amber-200 flex items-center">
+                        <span class="w-1.5 h-1.5 mr-1 bg-emerald-400 rounded-full animate-pulse"></span> Active Specialist Agent
+                    </span>
+                </div>
+            </div>
+            <button onclick="toggleChatPopup()" class="text-slate-300 hover:text-white text-lg p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Chat Body / Messages -->
+        <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3 bg-slate-950 text-xs">
+            <div class="bg-slate-800/90 text-slate-200 p-3 rounded-xl rounded-tl-none border border-slate-700 space-y-1">
+                <div class="font-semibold text-amber-400 text-[10px] uppercase font-mono">🤖 Supervisor Agent</div>
+                <p>Hei Frank! Jeg er din AI Copilot for Det Norske Brenneri AS. Hva kan jeg hjelpe deg med i dag?</p>
+            </div>
+        </div>
+
+        <!-- Chat Prompts -->
+        <div class="px-3 py-2 bg-slate-900 border-t border-slate-800 flex gap-1.5 overflow-x-auto text-[10px]">
+            <button onclick="sendQuickPrompt('Sjekk Konto 1925 skattetrekk')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-amber-400 rounded border border-slate-700 whitespace-nowrap">
+                Konto 1925
+            </button>
+            <button onclick="sendQuickPrompt('Hva innebærer MVAL § 8-3 representasjon?')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-purple-400 rounded border border-slate-700 whitespace-nowrap">
+                MVA § 8-3
+            </button>
+            <button onclick="sendQuickPrompt('Kjør LP-fraktoptimering for Vestby')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-blue-400 rounded border border-slate-700 whitespace-nowrap">
+                LP-Frakt
+            </button>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center space-x-2">
+            <input id="chat-input-text" type="text" placeholder="Still spørsmål om regnskap, MVA, LP frakt..." class="flex-1 bg-slate-950 border border-slate-700 text-xs text-white p-2 rounded-lg focus:outline-none focus:border-amber-500" onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()" class="p-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toggle Button for Floating Chatbot -->
+    <button onclick="toggleChatPopup()" class="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white p-4 rounded-full shadow-2xl flex items-center space-x-2 border border-amber-400/40 font-bold text-xs transition-all hover:scale-105">
+        <i class="fa-solid fa-comments text-lg"></i>
+        <span class="hidden sm:inline">AI Copilot</span>
+    </button>
+
+    <!-- JavaScript Navigation and Chat Logic -->
     <script>
         function switchTab(tabId) {
-            // Hide all tab contents
             const contents = document.querySelectorAll('.tab-content');
             contents.forEach(el => el.classList.add('hidden'));
 
-            // Remove active class from all sidebar buttons
             const buttons = document.querySelectorAll('.sidebar-link');
             buttons.forEach(btn => btn.classList.remove('active'));
 
-            // Show selected tab
             const target = document.getElementById(tabId);
-            if (target) {
-                target.classList.remove('hidden');
-            }
+            if (target) target.classList.remove('hidden');
 
-            // Set active button
-            const activeBtn = document.getElementById('btn-' + tabId);
-            if (activeBtn) {
-                activeBtn.classList.add('active');
-            }
+            const btn = document.getElementById('btn-' + tabId);
+            if (btn) btn.classList.add('active');
 
-            // Update page header title dynamically
-            const titleEl = document.getElementById('page-title');
-            const subtitleEl = document.getElementById('page-subtitle');
-            
             const titles = {
-                'tab-dashboard': ['Dashboard & Pipeline', 'Operasjonell 4-stegs månedspipeline og finansiell oversikt'],
-                'tab-agents': ['7 Antigravity Agenter', 'Spesialiserte AI-agenter for automatisering og kontroll'],
-                'tab-logistics': ['LP-Fraktoptimering', 'Lineær programmering for distribusjonskostnader fra Grimstad'],
-                'tab-workingcapital': ['Fatlager & Working Capital', 'Varelager- og arbeidskapitalsimulator (CCC)'],
-                'tab-tender': ['Vinmonopolet Anbudskalkyle', 'Dekningsbidrag (DB1/DB2) og avgifter for brennevin'],
-                'tab-altinn': ['Altinn 3 & Skattetrekk 1925', 'Digital MVA-innsending og skattetrekksverifikasjon'],
-                'tab-audit': ['Årsoppgjør & Revisor', 'Avstemmingsmapper og dokumentasjon for ekstern revisor'],
-                'tab-manual': ['Brukermanual / User Guide', 'Operasjonell driftshåndbok for økonomiansvarlig'],
-                'tab-security': ['Sikkerhet, GDPR & Etisk AI', 'Personvern, IT-sikkerhet og ansvarlige AI-prinsipper']
+                'tab-dashboard': ['Master Control Panel', 'Det Norske Brenneri AS • Operational Dashboard'],
+                'tab-candidate': ['Kandidatprofil & Stillingsmatch', 'Frank Ellingsen • BI Bachelor Regnskap & Truckførersertifikat'],
+                'tab-agents': ['7 Antigravity AI-Agenter', 'Multi-Agent Topology for Financial Operations'],
+                'tab-automations': ['6 Operasjonelle Kontorautomatiseringer', 'Visma API, OCR Skanning & Purrevarsel'],
+                'tab-altinn': ['Altinn 3 API & Skattetrekk 1925', 'Maskinporten Auth & MVAL § 8-3 Representasjonsavskjæring'],
+                'tab-workingcapital': ['Fatlager, Eplemottak & CCC', 'Bokføringsforskriften § 8-10-6 & Working Capital'],
+                'tab-audit': ['Årsoppgjør & Revisormappe', 'Master Excel Binder for Cedra Norge AS'],
+                'tab-tender': ['Vinmonopolet Anbud & Prisfiler', 'DB1/DB2 Marginanalyse & Sperrefrister'],
+                'tab-logistics': ['Lineær Programmering (LP) for Frakt', 'Transportoptimering (+515 580 kr/år innsparing)'],
+                'tab-market': ['Marked, Konkurrenter & RAG SWOT', 'Norsk Brennevinsmarked (11,389M L) & ChromaDB RAG'],
+                'tab-checklist': ['Månedssjekkliste & Årshjul 2026', 'Operasjonelle rutiner og lovpålagte frister'],
+                'tab-brreg': ['Brønnøysund & Kredittsjekk', 'Org.nr 996 928 977 • AAA Credit Rating'],
+                'tab-security': ['GDPR, IT-Sikkerhet & Manual', 'Air-Gapped Privacy & Maskinporten JWT']
             };
 
+            const titleEl = document.getElementById('page-title');
+            const subtitleEl = document.getElementById('page-subtitle');
             if (titles[tabId] && titleEl && subtitleEl) {
                 titleEl.textContent = titles[tabId][0];
-                subtitleEl.textContent = titles[tabId][1] + ' • Det Norske Brenneri AS';
+                subtitleEl.textContent = titles[tabId][1];
             }
         }
-    
-        function calcMktShare() {
-            const vol = parseFloat(document.getElementById('mkt-vol-input').value) || 0;
-            const total = parseFloat(document.getElementById('mkt-total-input').value) || 11389000;
-            const share = (vol / total) * 100;
-            document.getElementById('mkt-share-result').textContent = share.toFixed(2) + ' %';
+
+        function toggleChatPopup() {
+            const popup = document.getElementById('chatbot-popup');
+            if (popup.classList.contains('hidden')) {
+                popup.classList.remove('hidden');
+            } else {
+                popup.classList.add('hidden');
+            }
         }
 
+        function sendQuickPrompt(promptText) {
+            const input = document.getElementById('chat-input-text');
+            input.value = promptText;
+            sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input-text');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const chatMessages = document.getElementById('chat-messages');
+
+            const userDiv = document.createElement('div');
+            userDiv.className = 'bg-amber-600/30 text-amber-100 p-2.5 rounded-xl rounded-tr-none border border-amber-500/30 ml-auto max-w-[85%] text-right font-medium';
+            userDiv.textContent = msg;
+            chatMessages.appendChild(userDiv);
+
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'bg-slate-800/90 text-slate-200 p-3 rounded-xl rounded-tl-none border border-slate-700 space-y-1';
+                
+                let responseText = 'Analyserer forespørsel mot underliggende DuckDB & ChromaDB data...';
+                if (msg.includes('1925') || msg.includes('skattetrekk')) {
+                    responseText = '🟢 Tax & Excise Agent bekrefter: Konto 1925 har 93 000 NOK innestående, noe som gir 100% dekning mot A-melding for 6. termin.';
+                } else if (msg.includes('MVA') || msg.includes('8-3')) {
+                    responseText = '⚖️ Compliance RAG Agent: Bilag fra Kilden Teater er identifisert som kunderepresentasjon. Inngående MVA på 45 000 kr er avskjært iht. MVAL § 8-3.';
+                } else if (msg.includes('LP') || msg.includes('frakt')) {
+                    responseText = '🚚 Analytics Agent: LP-modellen har beregnet at FTL-transport til Vestby og 3PL for grossister gir en årlig innsparing på +515 580 NOK/år.';
+                } else {
+                    responseText = '🤖 Supervisor Agent: Forespørsel registrert og verifisert mot brenneriets 3-statement regnskap og Altinn 3 API.';
+                }
+
+                aiDiv.innerHTML = '<div class="font-semibold text-amber-400 text-[10px] uppercase font-mono">🤖 Antigravity Copilot</div><p>' + responseText + '</p>';
+                chatMessages.appendChild(aiDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 600);
+        }
     </script>
 </body>
 </html>
