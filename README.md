@@ -1,5 +1,7 @@
 # Office Hub - Det Norske Brenneri AS (Org 996 928 977)
 
+> **Independent portfolio build.** Not commissioned by, affiliated with or endorsed by Det Norske Brenneri AS. Figures are for demonstration only. Part of the [data_frank portfolio](https://frank-ellingsen.github.io/datafrank.github.io/).
+
 System for Økonomi, Regnskap, Særlovgivning, Likviditet og Logistikkoptimering.
 
 ## 🚀 Funksjonalitet
